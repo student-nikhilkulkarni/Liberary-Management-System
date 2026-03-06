@@ -1,0 +1,31 @@
+CREATE DATABASE school_library;
+USE school_library;
+
+-- Table for books
+CREATE TABLE books (
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255),
+    publisher VARCHAR(255),
+    year INT,
+    available BOOLEAN DEFAULT TRUE
+);
+
+-- Table for students
+CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    grade VARCHAR(50),
+    email VARCHAR(255)
+);
+
+-- Table for issued books
+CREATE TABLE issued_books (
+    issue_id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT,
+    student_id INT,
+    issue_date DATE,
+    return_date DATE,
+    FOREIGN KEY (book_id) REFERENCES books(book_id),
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+);
